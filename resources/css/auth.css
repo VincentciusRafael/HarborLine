@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../../storage/framework/views/*.php';
+
+/* Auth-surface-only styles (login, invitation accept, password reset). */

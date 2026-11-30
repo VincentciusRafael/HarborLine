@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harborline — STACK 2026 Semifinal Proposal</title>
+<style>
+  @page { size: A4; margin: 2.5cm; }
+  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.15; color: #111; }
+  h1 { font-size: 20pt; margin: 0 0 6pt 0; }
+  h2 { font-size: 13pt; margin: 14pt 0 4pt 0; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+  h3 { font-size: 11pt; margin: 8pt 0 2pt 0; }
+  p, li { margin: 0 0 4pt 0; }
+  ul, ol { padding-left: 18pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 4pt 0 6pt 0; }
+  th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .cover { text-align: center; padding-top: 120pt; }
+  .cover .meta { margin-top: 24pt; font-size: 11pt; }
+  .pagebreak { page-break-before: always; }
+  .todo { background: #fff3cd; padding: 2pt 4pt; }
+  code { font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER (excluded from the 10-page content limit) -->
+<div class="cover">
+  <h1>Harborline</h1>
+  <p><strong>One place for campus opportunities, study resources, and study peers</strong></p>
+  <p>STACK 2026 — Semifinal Proposal<br>Case 1: Smarter Campus and Learning</p>
+  <div class="meta">
+    <p><strong>Team Dukun Debug</strong></p>
+    <table>
+      <tr><th>Member</th><th>Role</th></tr>
+      <tr><td>Fikri Alvi R. (leader)</td><td>Project lead &amp; backend</td></tr>
+      <tr><td>Vincentcius R.</td><td>Backend &amp; QA</td></tr>
+      <tr><td>Rayhan Alvin W.</td><td>Frontend &amp; design</td></tr>
+      <tr><td>Putra Perdana K.</td><td>Frontend &amp; documentation</td></tr>
+    </table>
+    <p><span class="todo">TODO (team): confirm roles above and add universities before submitting.</span></p>
+    <p>30 November 2026</p>
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+
+<h2>1. Project and Team Identity</h2>
+<p><strong>Project title:</strong> Harborline. <strong>Team:</strong> Dukun Debug (4 members, see cover).
+<strong>Selected case:</strong> Case 1 — Smarter Campus and Learning:
+“How might we help students learn, collaborate, and access campus opportunities more effectively?”</p>
+<p>Harborline is a centralized, mobile-friendly web application where university students find
+scholarships, competitions, and campus events; open study resources linked to each opportunity;
+and discover study peers with similar majors and interests — moving from <em>finding</em> an
+opportunity to <em>preparing</em> for it on one platform.</p>
+
+<h2>2. Problem and User Analysis</h2>
+<h3>Problem context</h3>
+<p>Academic opportunity information is scattered across WhatsApp groups, student-organization
+social media, cloud-storage links, and campus portals. Students check each channel manually and
+miss deadlines. The impact is largest for accelerated-program students (e.g. Universitas Dinamika
+Xcel 3+1: three years of coursework followed by a mandatory year of professional work), who have
+less slack to recover from a missed scholarship or competition cycle.</p>
+<h3>Target users</h3>
+<ul>
+  <li><strong>Primary:</strong> students in accelerated programs and first- to third-year students —
+  the groups that most actively hunt scholarships/competitions and most often miss them.</li>
+  <li><strong>Secondary:</strong> student organizations that publish announcements today through
+  fragmented social channels and need a single, durable place for them.</li>
+</ul>
+<h3>Supporting evidence</h3>
+<p>The problem statement is grounded in the documented Xcel 3+1 program structure (Universitas
+Dinamika) and the observable fragmentation of campus announcement channels. Structured student
+interviews are planned as our first validation activity (see §6); no interview claims in this
+proposal go beyond what we have directly observed. Existing alternatives are manual: chat groups
+(no search, no deadlines), social media (algorithmic, ephemeral), portals (official but rarely
+cover competitions or peer matching).</p>
+
+<h2>3. Proposed Solution</h2>
+<h3>Value offered</h3>
+<p>Find → prepare → connect, in one place: a personalized opportunity feed, linked study resources
+per opportunity, and opt-in peer discovery. Rule-based (no-AI) recommendation explains every
+ranking (“Matches your major, 2 shared interests”), so students trust and act on it.</p>
+<h3>Scope (MVP)</h3>
+<p>Invitation/CSV-based accounts; feed with category, major, interest, deadline, and keyword
+filters; opportunity detail with linked resources; save/unsave; organizer posting with moderator
+approval; resource suggestions with moderation; opt-in peer discovery; Indonesian + English;
+mobile-first layout. Explicitly out of scope: AI recommendations, chat, self-registration, payments,
+file uploads (links/notes only), facility booking.</p>
+<h3>Main user journey</h3>
+<ol>
+  <li>Student receives an invite, sets a password, accepts the terms.</li>
+  <li>Student completes major, year, and interests (skippable).</li>
+  <li>Student opens the feed, ranked by relevance (or deadline without a profile).</li>
+  <li>Student filters/searches, opens an opportunity, reads linked study resources.</li>
+  <li>Student sees peers with similar interests and saves the opportunity.</li>
+</ol>
+<h3>Distinguishing features</h3>
+<p>(a) Preparation is attached to discovery — resources live on the opportunity, not in a separate
+drive. (b) Privacy-first collaboration — peers are opt-in and contact details need separate
+consent, addressing UU PDP concerns by design. (c) Honest, explainable ranking with zero
+AI dependency or cost.</p>
+
+<h2>4. Technical Design</h2>
+<h3>Core features (implemented)</h3>
+<p>Accounts/invitations/CSV import with throttled login; profiles; filtered/searched/paginated feed;
+detail + resources; save/unsave; organizer posting with re-moderation on material edits;
+moderation queue with concurrent approve/reject guards; suggested resources; peer discovery;
+guides; settings; audit log; maintenance mode; legal pages.</p>
+<h3>Architecture and system flow</h3>
+<p>Laravel 13 (PHP 8.3) MVC monolith: Blade + Tailwind via Vite (assets prebuilt, no Node on
+server), MySQL/MariaDB (<code>utf8mb4_unicode_ci</code>), <code>spatie/laravel-permission</code>
+(single <code>web</code> guard), medialibrary (profile photos, disk <code>public</code>),
+activitylog (audit trail). Every route is Policy + permission checked; validation lives in Form
+Requests; destructive actions need SweetAlert2 confirmation <em>and</em> a server-side guard.
+Queue uses the <code>database</code> driver driven by cron (<code>schedule:run</code>) — shared-hosting
+friendly, no Redis/daemons. Recommendation is a pure, clock-injected
+<code>OpportunityScorer</code> class (major +4 / open-to-all +3, +2 per shared interest capped at 3,
+deadline urgency +3/+1; expired computed at query time, never by cron).</p>
+<h3>Technologies and data sources</h3>
+<table>
+  <tr><th>Layer</th><th>Choice</th></tr>
+  <tr><td>Backend / frontend</td><td>Laravel 13, Blade + Tailwind (Vite), SweetAlert2</td></tr>
+  <tr><td>Data</td><td>MySQL/MariaDB; Eloquent only (portable, no engine-specific SQL)</td></tr>
+  <tr><td>Auth/media/audit</td><td>Spatie permission / medialibrary / activitylog</td></tr>
+  <tr><td>Content</td><td>Seeded fictional demo data; organizer-posted content after moderation</td></tr>
+</table>
+<p>Times are stored in UTC and rendered in the user’s zone (WIB/WITA/WIT labels); all UI text is
+in Indonesian and English via language files (<code>i18n:check</code> enforced).</p>
+
+<h2>5. Development Plan</h2>
+<h3>Milestones and current progress</h3>
+<table>
+  <tr><th>Milestone</th><th>Status</th></tr>
+  <tr><td>Phase 0 — setup, layouts, tokens, README</td><td>Done</td></tr>
+  <tr><td>Phase 1 — roles, auth, invitations, CSV import, i18n, profile</td><td>Done, tested (§8.1–8.2 P/N/E)</td></tr>
+  <tr><td>Phase 2 — feed, filters, search, detail, save, scorer (semifinal core)</td><td>Done, tested (§8.3–8.5; feed 261&nbsp;ms @ 500 rows)</td></tr>
+  <tr><td>Phase 3 — peers, organizer posting, moderation, suggested resources</td><td>Done, tested (§8.6–8.8)</td></tr>
+  <tr><td>Phase 4 — polish, demo seed, guides, deployment checklist</td><td>Done 30 Nov 2026</td></tr>
+</table>
+<h3>Member contributions</h3>
+<p>Full-stack collaboration across all phases; per-area ownership: backend/auth/feed (Fikri, Vincentcius),
+panel UI/design/i18n (Rayhan, Putra), QA and seed data (shared). <span class="todo">TODO (team):
+replace with exact per-member contributions before submitting.</span></p>
+<h3>Planned Final Day tasks</h3>
+<ol>
+  <li>Shared-hosting deployment (document root, <code>storage:link</code>, cron, SSL) with a seeded pilot dataset.</li>
+  <li>Browser-level end-to-end tests for the three core flows (currently HTTP-level only).</li>
+  <li>First-pilot onboarding: real majors list, first organizers/moderators, legal review (UU PDP).</li>
+</ol>
+
+<h2>6. Validation and Impact</h2>
+<h3>Validation plan and early results</h3>
+<p>Engineering validation is complete: 167 automated tests (unit + HTTP feature tests, every spec
+P/N/E case named by ID), clean <code>i18n:check</code>, non-empty production build, and a measured
+feed response of 261&nbsp;ms over 500 opportunities (target &lt;500&nbsp;ms). User validation is
+next: (1) interviews — “How do you find scholarships today? When did you last miss one, and
+why?”; (2) task test — “find a scholarship for your major closing within 30 days, then find a
+study resource for it,” timed against the student’s usual method. Telemetry is limited to
+server-side counts (feed visits, filters used, opens, saves) with no third-party trackers.</p>
+<h3>Expected benefit</h3>
+<p>Reduced time-to-find for opportunities and zero missed deadlines caused by channel
+fragmentation — measurable via the task test above and save/apply conversion during the pilot.</p>
+<h3>Risks, privacy, sustainability</h3>
+<p>Risks: content supply (needs active organizers), moderation latency (mitigated: students still
+browse while items are pending). Privacy: peer discovery is opt-in with separate contact consent;
+uploads limited to profile photos; formal UU PDP legal review is scheduled before any public
+launch. Sustainability: free internal tool, negligible hosting cost (shared hosting, no paid
+services), superadmin-managed accounts — no monetization needed.</p>
+
+<div class="pagebreak"></div>
+
+<h2>References and Declaration</h2>
+<h3>Third-party resources</h3>
+<ul>
+  <li>Laravel 13, Tailwind CSS, Vite, SweetAlert2 (all open-source, see <code>composer.json</code>/<code>package.json</code>).</li>
+  <li>Spatie packages: laravel-permission, laravel-medialibrary, laravel-activitylog.</li>
+  <li>STACK 2026 Handbook (GDGoC ITB); program background: Universitas Dinamika, “Undika Jamin Lulus 1 Tahun Pengalaman Kerja”, https://www.dinamika.ac.id/undika-jamin-lulus-1-tahun-pengalaman-kerja/.</li>
+</ul>
+<h3>Material AI assistance</h3>
+<p>OpenCode coding assistant (Muse Spark 1.3 Contributor) was used for code scaffolding, test
+generation, and documentation drafting. The team reviewed, tested, and corrected all output and
+remains fully responsible for it (also disclosed in the product README). No AI-generated content
+is presented as user research or test evidence.</p>
+<h3>References</h3>
+<p>See repository docs: <code>docs/overview (5).md</code> (product spec), <code>docs/project_standard
+(4).md</code> (architecture standard), <code>docs/plan.md</code> (build phases), <code>docs/DECISIONS.md</code>
+(decision log).</p>
+<h3>Signed Declaration of Originality</h3>
+<p><span class="todo">TODO (team): append the signed Declaration of Originality
+(s.id/DeclarationOfOriginalitySTACK2026) as the appendix — required, excluded from page count.</span></p>
+
+</body>
+</html>

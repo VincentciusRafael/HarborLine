@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../../storage/framework/views/*.php';
+
+/* Landing-page-only styles. Expressive, content-oriented — never shared with panel.css. */

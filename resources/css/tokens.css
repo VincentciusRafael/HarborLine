@@ -1,0 +1,65 @@
+/*
+ * Design tokens — Harborline (Aliria Tech brand: navy + maroon).
+ * All colors, spacing, and typography used across landing/auth/panel must
+ * come from here. No raw hex/px values scattered in views (Section 11.2).
+ * No dark mode.
+ */
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-heading: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Navy — primary brand color (community/collaboration figure, left) */
+    --color-brand-navy-50: #eef2f7;
+    --color-brand-navy-100: #d7e1ec;
+    --color-brand-navy-200: #b0c3d9;
+    --color-brand-navy-300: #88a5c5;
+    --color-brand-navy-400: #5c82a8;
+    --color-brand-navy-500: #3a6186;
+    --color-brand-navy-600: #2a4b6b;
+    --color-brand-navy-700: #1e3a5f;
+    --color-brand-navy-800: #152a45;
+    --color-brand-navy-900: #0d1b2e;
+
+    /* Maroon — secondary brand color (community/collaboration figure, right) */
+    --color-brand-maroon-50: #fbebec;
+    --color-brand-maroon-100: #f3cdd0;
+    --color-brand-maroon-200: #e49ba1;
+    --color-brand-maroon-300: #d26a73;
+    --color-brand-maroon-400: #b84753;
+    --color-brand-maroon-500: #972e3a;
+    --color-brand-maroon-600: #7f1d1d;
+    --color-brand-maroon-700: #651820;
+    --color-brand-maroon-800: #4a1218;
+    --color-brand-maroon-900: #300c10;
+
+    /* Semantic status colors used by field errors, empty/loading/success states */
+    --color-status-success: #1f7a3d;
+    --color-status-warning: #a66a00;
+    --color-status-danger: #972e3a;
+    --color-status-info: #1e3a5f;
+
+    /* Surface and text, light-mode only */
+    --color-surface-base: #ffffff;
+    --color-surface-muted: #f6f7f9;
+    --color-surface-raised: #ffffff;
+    --color-text-primary: #0d1b2e;
+    --color-text-muted: #4b5563;
+    --color-border-default: #d7e1ec;
+
+    /* Spacing scale (4px base) reused by landing/panel/auth surfaces */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Minimum tap target sizes (Section 9: accessibility, 360px mobile-first) */
+    --size-tap-target: 2.5rem; /* 40px */
+    --size-tap-target-primary: 2.75rem; /* 44px */
+
+    --radius-card: 0.75rem;
+    --radius-control: 0.5rem;
+}

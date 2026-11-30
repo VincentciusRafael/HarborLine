@@ -1,0 +1,33 @@
+1
+00:00:00,000 --> 00:00:15,000
+We are Dukun Debug. Campus opportunities are scattered
+across WhatsApp groups, social media, and portals,
+and students miss deadlines.
+
+2
+00:00:15,000 --> 00:00:40,000
+Harborline brings scholarships, competitions, and campus
+events into one place, with study resources attached
+to every opportunity, and opt-in study-peer discovery.
+
+3
+00:00:40,000 --> 00:01:00,000
+Ranked by her major and interests, and every card
+explains why. She filters, opens the hackathon,
+reads its study resources, and saves it.
+
+4
+00:01:00,000 --> 00:01:30,000
+An organizer posts a new opportunity. A moderator
+approves it, and it goes live in the feed.
+Peers are opt-in: invisible until she chooses.
+
+5
+00:01:30,000 --> 00:01:50,000
+Done: accounts, feed, resources, moderation, and peers,
+with 167 automated tests passing. Next: deployment,
+end-to-end tests, and pilot onboarding.
+
+6
+00:01:50,000 --> 00:02:00,000
+Harborline: find it, prepare for it, together. Thank you.
